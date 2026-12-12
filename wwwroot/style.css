@@ -1,0 +1,123 @@
+:root {
+  --bg: #12141a;
+  --panel: #1a1d25;
+  --panel2: #222632;
+  --line: #2c3140;
+  --text: #e6e8ee;
+  --muted: #8b92a5;
+  --accent: #7aa2ff;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+body { display: flex; flex-direction: column; overflow: hidden; }
+button {
+  font: inherit; color: #0d1020; background: var(--accent); border: 0; border-radius: 8px;
+  padding: 8px 16px; cursor: pointer; font-weight: 600;
+}
+button:hover { filter: brightness(1.1); }
+button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); font-weight: 500; }
+button.ghost:hover { background: var(--panel2); }
+button.small { padding: 3px 10px; font-size: 12px; }
+.hidden { display: none !important; }
+
+header {
+  display: flex; align-items: center; gap: 16px; padding: 10px 18px;
+  border-bottom: 1px solid var(--line); background: var(--panel); min-height: 52px;
+}
+.brand { font-size: 18px; letter-spacing: .5px; color: var(--muted); white-space: nowrap; }
+.brand b { color: var(--text); }
+.spacer { flex: 1; }
+#crumbs { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; min-width: 0; }
+#crumbs a {
+  color: var(--muted); text-decoration: none; padding: 3px 7px; border-radius: 6px; cursor: pointer;
+  max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#crumbs a:hover { background: var(--panel2); color: var(--text); }
+#crumbs a:last-child { color: var(--text); font-weight: 600; }
+#crumbs .sep { color: var(--line); }
+
+main { flex: 1; min-height: 0; display: flex; }
+
+/* start screen */
+.start { margin: auto; width: min(860px, 92vw); text-align: center; padding: 24px 0 60px; }
+.start h1 { font-weight: 500; font-size: 26px; margin: 0 0 26px; }
+.drives { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.drive {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  text-align: left; cursor: pointer; transition: border-color .15s, transform .15s;
+}
+.drive:hover { border-color: var(--accent); transform: translateY(-2px); }
+.drive .name { font-size: 20px; font-weight: 600; }
+.drive .label { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.drive .bar { height: 6px; background: var(--panel2); border-radius: 3px; margin: 10px 0 6px; overflow: hidden; }
+.drive .bar div { height: 100%; background: linear-gradient(90deg, #5b8cff, #c16bff); }
+.drive .nums { color: var(--muted); font-size: 12px; }
+.pathForm { display: flex; gap: 8px; margin: 22px auto 0; max-width: 560px; }
+.pathForm input {
+  flex: 1; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 12px; outline: none;
+}
+.pathForm input:focus { border-color: var(--accent); }
+.hint { color: var(--muted); font-size: 12px; margin-top: 18px; }
+
+/* chart view */
+.view { flex: 1; display: flex; min-width: 0; }
+.chartWrap { flex: 1; position: relative; min-width: 0; }
+#chart { position: absolute; inset: 0; width: 100%; height: 100%; cursor: default; }
+aside {
+  width: 360px; border-left: 1px solid var(--line); background: var(--panel);
+  display: flex; flex-direction: column; min-height: 0;
+}
+.focusInfo { padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.focusInfo .title { font-size: 16px; font-weight: 600; word-break: break-all; }
+.focusInfo .big { font-size: 28px; font-weight: 300; margin: 6px 0 2px; }
+.focusInfo .sub { color: var(--muted); font-size: 12px; }
+.focusInfo .actions { margin-top: 10px; display: flex; gap: 6px; }
+.listHead {
+  display: flex; justify-content: space-between; padding: 10px 18px 6px;
+  color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .8px;
+}
+.list { list-style: none; margin: 0; padding: 0 8px 12px; overflow-y: auto; flex: 1; }
+.list li {
+  position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+  border-radius: 6px; cursor: pointer; overflow: hidden;
+}
+.list li:hover, .list li.hot { background: var(--panel2); }
+.list li .fill { position: absolute; left: 0; bottom: 0; height: 2px; opacity: .9; }
+.list li .sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.list li .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list li .sz { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
+.list li .rv {
+  opacity: 0; background: none; border: 0; color: var(--muted); padding: 0 2px; font-size: 13px; cursor: pointer;
+}
+.list li:hover .rv { opacity: 1; }
+.list li .rv:hover { color: var(--text); }
+.list li.leaf { cursor: default; }
+
+.tooltip {
+  position: absolute; pointer-events: none; background: rgba(16, 18, 24, .94); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 11px; font-size: 12px; max-width: 420px; box-shadow: 0 6px 24px rgba(0,0,0,.4);
+}
+.tooltip .p { color: var(--muted); word-break: break-all; }
+.tooltip .n { font-weight: 600; font-size: 13px; word-break: break-all; }
+.tooltip .s { margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+footer {
+  display: flex; align-items: center; gap: 14px; padding: 6px 18px; border-top: 1px solid var(--line);
+  background: var(--panel); color: var(--muted); font-size: 12px; min-height: 34px;
+}
+#statusText { font-variant-numeric: tabular-nums; }
+.progress { flex: 1; height: 3px; background: var(--panel2); border-radius: 2px; overflow: hidden; }
+#progressBar { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+
+.fastMode {
+  display: flex; align-items: center; justify-content: center; gap: 12px; margin: -8px auto 20px;
+  color: var(--muted); font-size: 13px;
+}
+.fastMode .on { color: #7ee0a1; }
+.fastMode .dot { width: 8px; height: 8px; border-radius: 50%; background: #e0b84f; display: inline-block; margin-right: 6px; }
+.fastMode .on .dot { background: #7ee0a1; }
+.badge { border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; margin-right: 6px; font-size: 11px; }

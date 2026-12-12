@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DiskBurst</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Disk<b>Burst</b></div>
+    <nav id="crumbs"></nav>
+    <div class="spacer"></div>
+    <button id="newScan" class="ghost" title="Scan another drive or folder">New scan</button>
+  </header>
+
+  <main>
+    <!-- start screen -->
+    <section id="start" class="start">
+      <h1>What should we look at?</h1>
+      <div id="fastMode" class="fastMode hidden"></div>
+      <div id="drives" class="drives"></div>
+      <form id="pathForm" class="pathForm">
+        <input id="pathInput" type="text" placeholder="…or type a folder, e.g. C:\Users" spellcheck="false">
+        <button type="submit">Scan</button>
+      </form>
+      <p class="hint">Scans run in parallel and the chart fills in live while it works.</p>
+    </section>
+
+    <!-- chart view -->
+    <section id="view" class="view hidden">
+      <div class="chartWrap">
+        <canvas id="chart"></canvas>
+        <div id="tooltip" class="tooltip hidden"></div>
+      </div>
+      <aside>
+        <div id="focusInfo" class="focusInfo"></div>
+        <div class="listHead"><span>Contents</span><span id="listCount"></span></div>
+        <ol id="list" class="list"></ol>
+      </aside>
+    </section>
+  </main>
+
+  <footer id="status">
+    <span id="statusText">Ready</span>
+    <div class="progress"><div id="progressBar"></div></div>
+    <button id="cancelBtn" class="ghost small hidden">Stop</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
